@@ -75,13 +75,17 @@ p{ color:var(--bem-secondary); padding:10px 0 }
 }
 
 .bem-header__social a {
-  color: #c9b89a;
+  color: var(--bem-tertiary);
   font-size: 0.85rem;
-  transition: color 0.3s;
+  transition: color 0.3s, transform 0.2s, filter 0.3s;
+  display: flex;
+  align-items: center;
 }
 
 .bem-header__social a:hover {
-  color: var(--bem-tertiary);
+  color: #f0a830;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 6px rgba(200, 134, 10, 0.6));
 }
 
 .bem-navbar {
@@ -403,17 +407,16 @@ p{ color:var(--bem-secondary); padding:10px 0 }
 }
 
 .img-comp-handle {
-  width: 48px;
-  height: 48px;
-  background-color: var(--bem-tertiary);
-  border: 4px solid var(--bem-primary);
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 1.2rem;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
   transition: transform 0.2s;
 }
 
@@ -663,6 +666,29 @@ p{ color:var(--bem-secondary); padding:10px 0 }
 }
 .depoimento-autor h4{ font-size:1rem; color:var(--bem-primary); margin:0 }
 .depoimento-autor span{ font-size:.8rem; color:var(--bem-text-muted) }
+
+/* ── CARROSSEL DE DEPOIMENTOS ──────────────────────────── */
+.depoimentos-carrossel-wrapper{
+  overflow:hidden;
+  width:100%;
+  padding:20px 0 40px;
+  position:relative;
+}
+.depoimentos-carrossel-track{
+  display:flex;
+  gap:24px;
+  width:max-content;
+  animation:scroll-infinito-dep 35s linear infinite;
+}
+.depoimentos-carrossel-track:hover{ animation-play-state:paused }
+.depoimentos-carrossel-track .bem-card-depoimento{
+  width:340px;
+  flex-shrink:0;
+}
+@keyframes scroll-infinito-dep{
+  0%{ transform:translateX(0) }
+  100%{ transform:translateX(calc(-50% - 12px)) }
+}
 .carrossel-wrapper{
   overflow:hidden;
   width:100%;

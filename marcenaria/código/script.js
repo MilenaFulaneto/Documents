@@ -112,7 +112,12 @@ function initComparisons() {
       // Cria o handle (círculo com setas)
       const handle = document.createElement('DIV');
       handle.setAttribute('class', 'img-comp-handle');
-      handle.innerHTML = '⇄';
+      handle.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+             stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 21 12 15 6"></polyline>
+          <polyline points="9 6 3 12 9 18"></polyline>
+        </svg>`;
       
       slider.appendChild(handle);
       container.insertBefore(slider, img);

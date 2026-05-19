@@ -185,6 +185,11 @@ function whatsapp() {
   window.open('https://wa.me/5500000000000', '_blank');
 }
 
+// ── EMAILJS — INICIALIZAÇÃO ────────────────────────────────
+(function () {
+  emailjs.init('B7VdbJlUZwo70S_RF');
+})();
+
 // ── FORMULÁRIO DE CONTATO ──────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
   const form    = document.getElementById('form-contato');
@@ -193,7 +198,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    form.style.display = 'none';
-    sucesso.classList.add('visivel');
+
+    // Desabilita o botão para evitar envios duplicados
+    const btnSubmit = form.querySelector('button[type="submit"]');
+    const textoOriginal = btnSubmit.textContent;
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Enviando...';
+
+    emailjs.sendForm('service_k8nmb0o', 'template_vt34van', form)
+      .then(function () {
+        form.style.display = 'none';
+        sucesso.classList.add('visivel');
+        form.reset();
+      })
+      .catch(function (erro) {
+        alert('Ops! Ocorreu um erro ao enviar. Tente novamente ou entre em contato pelo WhatsApp.');
+        console.error('EmailJS erro:', erro);
+      })
+      .finally(function () {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = textoOriginal;
+      });
   });
 });
